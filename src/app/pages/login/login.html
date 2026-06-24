@@ -1,0 +1,46 @@
+<div style="position: absolute; top: 20px; right: 20px">
+  <ui5-button icon="sap-icon://dark-mode" design="Transparent"></ui5-button>
+</div>
+<div style="width: 100%">
+  <div style="max-width: 420px; margin: 10rem auto">
+    <ui5-card>
+      <div
+        style="display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 2rem"
+      >
+        <div
+          style="
+            background-color: rgba(236, 236, 236, 0.4);
+            color: rgb(122, 122, 255);
+            font-weight: 700;
+            border-radius: 10px;
+            font-size: 2rem;
+            padding: 6px 2rem;
+            box-shadow: 0 0 4px #ccc;
+          "
+        >
+          SAP
+        </div>
+        <ui5-title level="H4" size="H4">Integration Monitor</ui5-title>
+        <ui5-label>Enterprise Document Synchronization</ui5-label>
+
+        <form style="width: 100%; text-align: center; overflow-x: auto">
+          <ui5-form layout="S1 M1 L2 XL2" label-span="S12 M12 L12 XL12">
+            <ui5-form-item>
+              <ui5-label required for="userInp" slot="labelContent">Username:</ui5-label>
+              <ui5-input id="userInp"></ui5-input>
+            </ui5-form-item>
+
+            <ui5-form-item>
+              <ui5-label required for="passInp" slot="labelContent">Password:</ui5-label>
+              <ui5-input id="passInp" type="Password"></ui5-input>
+            </ui5-form-item>
+
+            <ui5-button style="width: 96%" design="Emphasized" (click)="onLogin()">
+              Log In
+            </ui5-button>
+          </ui5-form>
+        </form>
+      </div>
+    </ui5-card>
+  </div>
+</div>

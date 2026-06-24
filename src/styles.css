@@ -1,0 +1,65 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --background-color: #faf9fd;
+  --text-color: #1a1b1f;
+  --background-color-nav: #d7e3ff;
+  --color-border-sidenav: #ccc;
+}
+
+.dark-theme {
+  --background-color: #161215;
+  --text-color: #e9e0e4;
+  --background-color-nav: #810081;
+  --color-border-sidenav: #626;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.loading-shade {
+  /* position: absolute; */
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* bottom: 56px; */
+  bottom: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.15);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: 40%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+.subtitle {
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.number {
+  font-size: 20px;
+  color: #333;
+}

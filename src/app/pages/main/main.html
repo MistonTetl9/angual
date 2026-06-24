@@ -1,0 +1,186 @@
+<ui5-shellbar>
+  <ui5-shellbar-branding slot="branding">
+    SAP Integration Monitor
+    <img slot="logo" src="https://ui5.github.io/webcomponents/images/sap-logo-svg.svg" />
+  </ui5-shellbar-branding>
+  <ui5-avatar slot="profile" id="btnOpenUserMenu" (click)="openUserMenu()">
+    <img src="./assets/login.png" />
+  </ui5-avatar>
+</ui5-shellbar>
+<ui5-user-menu
+  #userMenu
+  opener="btnOpenUserMenu"
+  [open]="openMenu()"
+  (close)="closeUserMenu()"
+  (sign-out-click)="close()"
+>
+  <ui5-user-menu-account
+    slot="accounts"
+    avatar-src="./assets/login.png"
+    title-text="Eulises Ojeda"
+    subtitle-text="eulises.ojeda@redsinergia.com"
+    description="SAP Developer"
+    selected
+  >
+  </ui5-user-menu-account>
+</ui5-user-menu>
+
+<div style="width: 100%; margin-top: 1rem; justify-content: space-around; display: flex">
+  <!-- Data table -->
+  <div style="flex: 0.69; background-color: rgba(236, 236, 236, 0.5); box-shadow: 2px 2px 4px #ccc">
+    <!-- Actions -->
+    <div id="actions" style="padding: 10px">
+      <ui5-button icon="sap-icon://locate-me" design="Emphasized"> Send to SAP </ui5-button>
+      <ui5-button icon="sap-icon://refresh" style="margin-left: 10px"> Refresh </ui5-button>
+    </div>
+    <!-- Filters -->
+    <div id="filters" style="padding: 0 10px 10px 10px">
+      <ui5-input placeholder="ID / Key / Batch" />
+
+      <ui5-select style="margin-left: 10px">
+        <ui5-option value="all">All Types</ui5-option>
+        <ui5-option value="pending">Pending</ui5-option>
+        <ui5-option value="sent">Sent</ui5-option>
+        <ui5-option value="error">Error</ui5-option>
+      </ui5-select>
+
+      <ui5-select style="margin-left: 10px">
+        <ui5-option value="all">All Status</ui5-option>
+        <ui5-option value="pending">Pending</ui5-option>
+        <ui5-option value="sent">Sent</ui5-option>
+        <ui5-option value="error">Error</ui5-option>
+      </ui5-select>
+
+      <ui5-date-picker style="margin-left: 10px" value-format="dd/MM/yyyy"></ui5-date-picker>
+    </div>
+
+    <!-- Table -->
+    <ui5-table id="table" style="min-height: 74vh">
+      <ui5-table-selection-multi id="selection" slot="features"></ui5-table-selection-multi>
+      <!-- playground-fold -->
+      <ui5-table-header-row slot="headerRow">
+        <ui5-table-header-cell id="produtCol" width="1fr"><span>HD_ID</span></ui5-table-header-cell>
+        <ui5-table-header-cell id="supplierCol" width="1fr">OPERATION_TYPE</ui5-table-header-cell>
+        <ui5-table-header-cell id="dimensionsCol" width="1fr">GROUP_KEY</ui5-table-header-cell>
+        <ui5-table-header-cell id="weightCol" width="1fr">STATUS</ui5-table-header-cell>
+        <ui5-table-header-cell id="weightCol" width="1fr">TICKETS</ui5-table-header-cell>
+        <ui5-table-header-cell id="weightCol" width="1fr">TOTAL (MXN)</ui5-table-header-cell>
+        <ui5-table-header-cell id="weightCol" width="1fr">S_ORDER_SAP</ui5-table-header-cell>
+      </ui5-table-header-row>
+      <ui5-table-row row-key="Row1">
+        <ui5-table-cell
+          ><ui5-label style="color: blue"><b>DH-98231</b></ui5-label></ui5-table-cell
+        >
+        <ui5-table-cell><ui5-label>SALES_ORDER</ui5-label></ui5-table-cell>
+        <ui5-table-cell><ui5-label>GroupKey</ui5-label></ui5-table-cell>
+        <ui5-table-cell
+          ><ui5-label
+            ><ui5-message-strip style="width: auto" hide-icon hide-close-button design="Positive"
+              ><b>Send</b></ui5-message-strip
+            ></ui5-label
+          ></ui5-table-cell
+        >
+        <ui5-table-cell><ui5-label>12</ui5-label></ui5-table-cell>
+
+        <ui5-table-cell
+          ><ui5-label><b>$956.00</b></ui5-label></ui5-table-cell
+        >
+        <ui5-table-cell><ui5-label>1000923481</ui5-label></ui5-table-cell>
+      </ui5-table-row>
+      <!-- playground-fold-end -->
+    </ui5-table>
+  </div>
+
+  <!-- Overview -->
+  <div
+    style="flex: 0.29; background-color: rgba(236, 236, 236, 0.5); box-shadow: -2px 2px 4px #ccc"
+  >
+    <ui5-tabcontainer id="tabContainer">
+      <ui5-tab text="Overview" data-fixed="true">
+        <ui5-form
+          header-text="INTEGRATION METADATA"
+          layout="S1 M2 L2 XL2"
+          label-span="S6 M6 L6 XL6"
+        >
+          <ui5-form-item>
+            <ui5-label slot="labelContent">DH_ID:</ui5-label>
+            <ui5-text><b>DH-98231</b></ui5-text>
+          </ui5-form-item>
+
+          <ui5-form-item>
+            <ui5-label slot="labelContent">OPERATION:</ui5-label>
+            <ui5-text>SALES_ORDER</ui5-text>
+          </ui5-form-item>
+
+          <ui5-form-item>
+            <ui5-label slot="labelContent">STATUS:</ui5-label>
+            <ui5-text
+              ><ui5-message-strip style="width: auto" hide-icon hide-close-button design="Positive"
+                ><b>Send</b></ui5-message-strip
+              ></ui5-text
+            >
+          </ui5-form-item>
+
+          <ui5-form-item>
+            <ui5-label for="wsInp" slot="labelContent">GROUP KEY:</ui5-label>
+            <ui5-text>GK-BATCH-105</ui5-text>
+          </ui5-form-item>
+
+          <div style="width: 100%; display: flex; justify-content: space-around">
+            <div class="card">
+              <div class="subtitle">TOTAL TICKETS</div>
+              <div class="number">12</div>
+            </div>
+
+            <div class="card">
+              <div class="subtitle">TOTAL AMOUNT</div>
+              <div class="number">$1,245.00</div>
+            </div>
+          </div>
+        </ui5-form>
+      </ui5-tab>
+      <ui5-tab-separator></ui5-tab-separator>
+      <ui5-tab text="Timeline" data-fixed="true">
+        <ui5-card>
+          <ui5-card-header slot="header" title-text="PROCESS FLOW" subtitle-text="NOW">
+          </ui5-card-header>
+          <ui5-timeline>
+            <ui5-timeline-item
+              title-text="Document Created"
+              subtitle-text="2026-11-01 09:12:00"
+              icon="sys-add"
+              state="Positive"
+            >
+              <ui5-label>Source data synchronized</ui5-label>
+            </ui5-timeline-item>
+
+            <ui5-timeline-item
+              title-text="Sales Order"
+              subtitle-text="2026-11-01 09:12:45"
+              icon="document-text"
+              state="Positive"
+            >
+              <ui5-label>SO #1000923481 created in SAP</ui5-label>
+            </ui5-timeline-item>
+
+            <ui5-timeline-item
+              title-text="Goods Movement Failed"
+              subtitle-text="2026-11-01 09:12:45"
+              icon="folder-2"
+              state="Negative"
+            >
+              <ui5-label>Error Response (SAP): Se genero el error de llamado</ui5-label>
+            </ui5-timeline-item>
+
+            <ui5-timeline-item title-text="Billing Document" subtitle-text="" icon="documents">
+              <ui5-label>Await previous steps</ui5-label>
+            </ui5-timeline-item>
+          </ui5-timeline>
+        </ui5-card>
+      </ui5-tab>
+    </ui5-tabcontainer>
+    <div style="margin-top: 10px; text-align: center; width: 100%">
+      <ui5-button style="width: 90%">View Full JSON Payload</ui5-button>
+    </div>
+  </div>
+</div>
